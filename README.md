@@ -2,9 +2,11 @@
 
 ## Project Overview
 
-This project demonstrates containerization of a Python Flask API using Docker and Docker Compose.
+This project demonstrates the containerization of a Python Flask API using Docker and Docker Compose.
 
-The application uses Redis to store and manage visit counts. It also provides health monitoring and handles Redis connection failures.
+The application integrates Redis to store and manage visit counts. It also provides health monitoring, environment-based configuration, and error handling when Redis becomes unavailable.
+
+The project demonstrates how multiple services can communicate through a private Docker network while maintaining persistent data using Docker volumes.
 
 ## Technologies Used
 
@@ -22,6 +24,17 @@ The application uses Redis to store and manage visit counts. It also provides he
 devatrix-week-2/
 ├── src/
 │   └── app.py
+├── screenshots/
+│   ├── 01-Home-Endpoint.png
+│   ├── 02-Health-Endpoint.png
+│   ├── 03-Visits-Endpoint.png
+│   ├── 04-Docker-Containers-Healthy.png
+│   ├── 05-Redis-Outage-Test.png
+│   ├── 06-Redis-Recovery-Test.png
+│   ├── 07-Redis-Data-Persistence.png
+│   ├── 08-API-Logs.png
+│   ├── 09-Redis-Logs.png
+│   └── 10-Final-Container-Status.png
 ├── Dockerfile
 ├── compose.yaml
 ├── requirements.txt
@@ -35,84 +48,24 @@ devatrix-week-2/
 
 | Endpoint | Description |
 |---|---|
-| `/` | Displays welcome message and visit count |
+| `/` | Displays a welcome message and visit count |
 | `/health` | Checks API and Redis health |
-| `/visits` | Returns total visit count |
+| `/visits` | Returns the total visit count |
 
-## Setup and Installation
+## Application Configuration
 
-### 1. Clone the Repository
+The application uses environment variables for configuration:
 
-```bash
-git clone https://github.com/kamranbashir2324/devatrix-week-2.git
-cd devatrix-week-2
-```
+- `APP_PORT` – Flask application port.
+- `REDIS_HOST` – Redis service hostname.
+- `REDIS_PORT` – Redis service port.
 
-### 2. Build and Start Containers
+The `.env.example` file provides example configuration values. Actual environment files and secrets are excluded from Git.
 
-```bash
-sudo docker compose up -d --build
-```
+## Docker Implementation
 
-### 3. Check Container Status
+The project uses Docker Compose to manage two services:
 
-```bash
-sudo docker compose ps
-```
-
-### 4. Test API Endpoints
-
-```bash
-curl http://localhost:5000/
-curl http://localhost:5000/health
-curl http://localhost:5000/visits
-```
-
-## Testing and Validation
-
-The following tests were performed:
-
-- Successfully built the Flask API Docker image.
-- Started Flask API and Redis using Docker Compose.
-- Verified API health and Redis connectivity.
-- Tested the visit counter.
-- Stopped Redis to test API failure handling.
-- Verified HTTP 503 responses when Redis was unavailable.
-- Restarted Redis and confirmed service recovery.
-- Restarted Redis and verified that visit data persisted.
-
-## Docker Management
-
-View container logs:
-
-```bash
-sudo docker compose logs
-```
-
-Stop containers:
-
-```bash
-sudo docker compose down
-```
-
-Start containers again:
-
-```bash
-sudo docker compose up -d
-```
-
-## Key Learning Outcomes
-
-- Containerizing a Python Flask application.
-- Managing multiple services using Docker Compose.
-- Connecting Flask with Redis.
-- Using Docker networks and named volumes.
-- Implementing container health checks.
-- Running containers with a non-root user.
-- Handling service failures and recovery.
-
-## Author
-
-Kamran Bashir
-
-GitHub: https://github.com/kamranbashir2324
+**API Service**
+- Runs the Python Flask application.
+- Uses a custom Docker
